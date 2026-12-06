@@ -100,9 +100,9 @@ export function HoursToDecimalPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Block A: Hours + Minutes -> Decimal */}
-          <div className="ph-box overflow-hidden flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0D1320]">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          <div className="ph-box ph-accent-teal overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#13131A]">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 Hours &amp; Minutes → Decimal Hours
               </h2>
             </div>
@@ -111,7 +111,7 @@ export function HoursToDecimalPage() {
               <div>
                 <label
                   htmlFor="h2d-hours"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                 >
                   Hours
                 </label>
@@ -129,7 +129,7 @@ export function HoursToDecimalPage() {
               <div>
                 <label
                   htmlFor="h2d-minutes"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                 >
                   Minutes
                 </label>
@@ -145,24 +145,26 @@ export function HoursToDecimalPage() {
               </div>
             </div>
 
-            <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1320]/70">
-              <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white">
-                <div className="text-xs font-medium text-blue-100">Decimal hours</div>
-                <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
-                  {formatDecimal(decimalHoursResult, 2)} hrs
-                </div>
-                <div className="mt-1 text-xs font-mono tabular-nums text-blue-100">
-                  {formatMinutesAsHMM(totalBlockAMinutes)} (exact:{' '}
-                  {formatDecimal(decimalHoursResult, 4)})
+            <div className="px-6 pb-6">
+              <div className="ph-result-panel p-4">
+                <div className="ph-reward-hero p-5 text-white">
+                  <div className="text-xs font-semibold text-[#64F5CF]">Decimal hours</div>
+                  <div className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tabular-nums tracking-tight text-white">
+                    {formatDecimal(decimalHoursResult, 2)} hrs
+                  </div>
+                  <div className="mt-1.5 text-xs font-mono tabular-nums text-zinc-300">
+                    {formatMinutesAsHMM(totalBlockAMinutes)} (exact:{' '}
+                    {formatDecimal(decimalHoursResult, 4)})
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Block B: Decimal -> Hours & Minutes */}
-          <div className="ph-box overflow-hidden flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0D1320]">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          <div className="ph-box ph-accent-blue overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#13131A]">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 Decimal Hours → Hours &amp; Minutes
               </h2>
             </div>
@@ -170,7 +172,7 @@ export function HoursToDecimalPage() {
             <div className="p-6 flex-1">
               <label
                 htmlFor="d2h-decimal"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
               >
                 Decimal hours
               </label>
@@ -185,14 +187,16 @@ export function HoursToDecimalPage() {
               />
             </div>
 
-            <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1320]/70">
-              <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white">
-                <div className="text-xs font-medium text-blue-100">Hours and minutes</div>
-                <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
-                  {convertedHours} hrs {convertedMinutes} min
-                </div>
-                <div className="mt-1 text-xs font-mono tabular-nums text-blue-100">
-                  Time format: {formatMinutesAsHMM(roundedTotalMinutes)}
+            <div className="px-6 pb-6">
+              <div className="ph-result-panel p-4">
+                <div className="ph-reward-hero p-5 text-white">
+                  <div className="text-xs font-semibold text-[#64F5CF]">Hours and minutes</div>
+                  <div className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tabular-nums tracking-tight text-white">
+                    {convertedHours} hrs {convertedMinutes} min
+                  </div>
+                  <div className="mt-1.5 text-xs font-mono tabular-nums text-zinc-300">
+                    Time format: {formatMinutesAsHMM(roundedTotalMinutes)}
+                  </div>
                 </div>
               </div>
             </div>
@@ -200,33 +204,33 @@ export function HoursToDecimalPage() {
         </div>
 
         {/* Static 1 to 60 minutes conversion table */}
-        <div className="ph-box overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0D1320]">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+        <div className="ph-box ph-accent-teal overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#13131A]">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Minutes to Decimal Hours Conversion Chart (1–60 Minutes)
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-white/[0.08]">
             {MINUTE_CHART_COLUMNS.map((col, colIdx) => (
               <div key={colIdx} className="overflow-x-auto max-h-[540px] overflow-y-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1320] text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <tr className="sticky top-0 z-10 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#121218] text-xs font-semibold text-slate-600 dark:text-zinc-300">
                       <th className="py-3 px-4 whitespace-nowrap">Minutes</th>
                       <th className="py-3 px-4 text-right whitespace-nowrap">Decimal Hours</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
+                  <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
                     {col.map((min) => (
                       <tr
                         key={min}
-                        className="odd:bg-white even:bg-slate-50/70 dark:odd:bg-[#111827] dark:even:bg-slate-800/30 hover:bg-blue-50/50 dark:hover:bg-blue-500/10 transition-colors duration-150"
+                        className="odd:bg-white even:bg-slate-50/70 dark:odd:bg-[#101014] dark:even:bg-[#16161D] hover:bg-blue-50/50 dark:hover:bg-[#00D4A1]/10 transition-colors duration-150"
                       >
-                        <td className="py-2 px-4 font-mono tabular-nums text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        <td className="py-2 px-4 font-mono tabular-nums text-slate-700 dark:text-zinc-300 whitespace-nowrap">
                           {min} min
                         </td>
-                        <td className="py-2 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                        <td className="py-2 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-[#00D4A1] whitespace-nowrap">
                           {(min / 60).toFixed(2)}
                         </td>
                       </tr>

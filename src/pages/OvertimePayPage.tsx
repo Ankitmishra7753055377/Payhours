@@ -148,240 +148,238 @@ export function OvertimePayPage() {
         },
       ]}
     >
-      <div className="ph-box overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-          {/* Left: Inputs */}
-          <div className="lg:col-span-7 p-6 sm:p-8 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: Inputs */}
+        <div className="lg:col-span-7 ph-box ph-accent-teal p-6 sm:p-8 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                htmlFor="ot-preset"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+              >
+                Overtime rule preset
+              </label>
+              <select
+                id="ot-preset"
+                value={preset}
+                onChange={(e) => setPreset(e.target.value as OvertimePreset)}
+                className="ph-input px-3"
+              >
+                <option value="federal">Federal (1.5× after 40 hrs/week)</option>
+                <option value="california">
+                  California (1.5× &gt;8h/day or &gt;40h/wk, 2× &gt;12h/day)
+                </option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="ot-hourly-rate"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+              >
+                Hourly rate ($)
+              </label>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-zinc-400 text-sm font-medium">
+                  $
+                </span>
+                <input
+                  id="ot-hourly-rate"
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="0.00"
+                  value={hourlyRateInput}
+                  onChange={(e) => setHourlyRateInput(e.target.value)}
+                  className="ph-input pl-8 pr-3 font-mono tabular-nums"
+                />
+              </div>
+            </div>
+          </div>
+
+          {preset === 'california' ? (
+            <div className="space-y-5">
+              <div>
+                <span className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2.5">
+                  Daily hours worked (California daily &amp; weekly overtime)
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-7 gap-2.5">
+                  {DAYS.map((day, idx) => (
+                    <div key={day}>
+                      <label
+                        htmlFor={`ot-ca-day-${idx}`}
+                        className="block text-xs font-medium text-slate-600 dark:text-zinc-400 mb-1"
+                      >
+                        {day}
+                      </label>
+                      <input
+                        id={`ot-ca-day-${idx}`}
+                        type="text"
+                        inputMode="decimal"
+                        placeholder="0"
+                        value={dailyHoursInputs[idx]}
+                        onChange={(e) => updateDailyHour(idx, e.target.value)}
+                        className="ph-input px-2 text-center font-mono tabular-nums"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-slate-600 dark:text-zinc-400 font-mono tabular-nums">
+                  Calculated split: Regular {formatDecimal(regularHours)} hrs · Overtime (1.5×){' '}
+                  {formatDecimal(overtimeHours)} hrs · Double-time (2×){' '}
+                  {formatDecimal(doubleTimeHours)} hrs
+                </p>
+              </div>
+
+              <div className="max-w-xs">
+                <label
+                  htmlFor="ot-double-time-hours"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+                >
+                  Additional double-time hours (2×)
+                </label>
+                <input
+                  id="ot-double-time-hours"
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="0"
+                  value={doubleTimeHoursInput}
+                  onChange={(e) => setDoubleTimeHoursInput(e.target.value)}
+                  className="ph-input px-3 font-mono tabular-nums"
+                />
+              </div>
+            </div>
+          ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
-                  htmlFor="ot-preset"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                  htmlFor="ot-regular-hours"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                 >
-                  Overtime rule preset
+                  Regular hours
                 </label>
-                <select
-                  id="ot-preset"
-                  value={preset}
-                  onChange={(e) => setPreset(e.target.value as OvertimePreset)}
-                  className="ph-input px-3"
-                >
-                  <option value="federal">Federal (1.5× after 40 hrs/week)</option>
-                  <option value="california">
-                    California (1.5× &gt;8h/day or &gt;40h/wk, 2× &gt;12h/day)
-                  </option>
-                  <option value="custom">Custom</option>
-                </select>
+                <input
+                  id="ot-regular-hours"
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="0"
+                  value={regularHoursInput}
+                  onChange={(e) => setRegularHoursInput(e.target.value)}
+                  className="ph-input px-3 font-mono tabular-nums"
+                />
               </div>
 
               <div>
                 <label
-                  htmlFor="ot-hourly-rate"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                  htmlFor="ot-overtime-hours"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                 >
-                  Hourly rate ($)
+                  Overtime hours ({preset === 'federal' ? '1.5×' : `${otMultiplier}×`})
                 </label>
-                <div className="relative">
-                  <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-slate-400 text-sm font-medium">
-                    $
-                  </span>
-                  <input
-                    id="ot-hourly-rate"
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="0.00"
-                    value={hourlyRateInput}
-                    onChange={(e) => setHourlyRateInput(e.target.value)}
-                    className="ph-input pl-8 pr-3 font-mono tabular-nums"
-                  />
-                </div>
+                <input
+                  id="ot-overtime-hours"
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="0"
+                  value={overtimeHoursInput}
+                  onChange={(e) => setOvertimeHoursInput(e.target.value)}
+                  className="ph-input px-3 font-mono tabular-nums"
+                />
               </div>
+
+              <div>
+                <label
+                  htmlFor="ot-double-time-hours"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+                >
+                  Double-time hours (2×)
+                </label>
+                <input
+                  id="ot-double-time-hours"
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="0"
+                  value={doubleTimeHoursInput}
+                  onChange={(e) => setDoubleTimeHoursInput(e.target.value)}
+                  className="ph-input px-3 font-mono tabular-nums"
+                />
+              </div>
+
+              {preset === 'custom' && (
+                <div>
+                  <label
+                    htmlFor="ot-multiplier"
+                    className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+                  >
+                    Overtime multiplier
+                  </label>
+                  <select
+                    id="ot-multiplier"
+                    value={multiplierInput}
+                    onChange={(e) => setMultiplierInput(e.target.value as '1.5' | '2')}
+                    className="ph-input px-3"
+                  >
+                    <option value="1.5">1.5× time and a half</option>
+                    <option value="2">2× double time</option>
+                  </select>
+                </div>
+              )}
             </div>
+          )}
+        </div>
 
-            {preset === 'california' ? (
-              <div className="space-y-5">
-                <div>
-                  <span className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2.5">
-                    Daily hours worked (California daily &amp; weekly overtime)
-                  </span>
-                  <div className="grid grid-cols-2 sm:grid-cols-7 gap-2.5">
-                    {DAYS.map((day, idx) => (
-                      <div key={day}>
-                        <label
-                          htmlFor={`ot-ca-day-${idx}`}
-                          className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1"
-                        >
-                          {day}
-                        </label>
-                        <input
-                          id={`ot-ca-day-${idx}`}
-                          type="text"
-                          inputMode="decimal"
-                          placeholder="0"
-                          value={dailyHoursInputs[idx]}
-                          onChange={(e) => updateDailyHour(idx, e.target.value)}
-                          className="ph-input px-2 text-center font-mono tabular-nums"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <p className="mt-3 text-xs text-slate-600 dark:text-slate-400 font-mono tabular-nums">
-                    Calculated split: Regular {formatDecimal(regularHours)} hrs · Overtime (1.5×){' '}
-                    {formatDecimal(overtimeHours)} hrs · Double-time (2×){' '}
-                    {formatDecimal(doubleTimeHours)} hrs
-                  </p>
-                </div>
-
-                <div className="max-w-xs">
-                  <label
-                    htmlFor="ot-double-time-hours"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                  >
-                    Additional double-time hours (2×)
-                  </label>
-                  <input
-                    id="ot-double-time-hours"
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="0"
-                    value={doubleTimeHoursInput}
-                    onChange={(e) => setDoubleTimeHoursInput(e.target.value)}
-                    className="ph-input px-3 font-mono tabular-nums"
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="ot-regular-hours"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                  >
-                    Regular hours
-                  </label>
-                  <input
-                    id="ot-regular-hours"
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="0"
-                    value={regularHoursInput}
-                    onChange={(e) => setRegularHoursInput(e.target.value)}
-                    className="ph-input px-3 font-mono tabular-nums"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="ot-overtime-hours"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                  >
-                    Overtime hours ({preset === 'federal' ? '1.5×' : `${otMultiplier}×`})
-                  </label>
-                  <input
-                    id="ot-overtime-hours"
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="0"
-                    value={overtimeHoursInput}
-                    onChange={(e) => setOvertimeHoursInput(e.target.value)}
-                    className="ph-input px-3 font-mono tabular-nums"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="ot-double-time-hours"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                  >
-                    Double-time hours (2×)
-                  </label>
-                  <input
-                    id="ot-double-time-hours"
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="0"
-                    value={doubleTimeHoursInput}
-                    onChange={(e) => setDoubleTimeHoursInput(e.target.value)}
-                    className="ph-input px-3 font-mono tabular-nums"
-                  />
-                </div>
-
-                {preset === 'custom' && (
-                  <div>
-                    <label
-                      htmlFor="ot-multiplier"
-                      className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                    >
-                      Overtime multiplier
-                    </label>
-                    <select
-                      id="ot-multiplier"
-                      value={multiplierInput}
-                      onChange={(e) => setMultiplierInput(e.target.value as '1.5' | '2')}
-                      className="ph-input px-3"
-                    >
-                      <option value="1.5">1.5× time and a half</option>
-                      <option value="2">2× double time</option>
-                    </select>
-                  </div>
-                )}
-              </div>
-            )}
+        {/* Right: Highlighted Teal-Glow Result Panel */}
+        <div className="lg:col-span-5 ph-result-panel p-6 sm:p-7 space-y-4">
+          <div className="ph-reward-hero p-5 text-white">
+            <div className="text-xs font-semibold text-[#64F5CF]">Total gross pay</div>
+            <div className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tabular-nums tracking-tight text-white">
+              {formatMoney(totalGrossPay)}
+            </div>
           </div>
 
-          {/* Right: Emphasized Results */}
-          <div className="lg:col-span-5 p-6 sm:p-8 bg-slate-50/70 dark:bg-[#0D1320]/70 space-y-4">
-            <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white">
-              <div className="text-xs font-medium text-blue-100">Total gross pay</div>
-              <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
-                {formatMoney(totalGrossPay)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Overtime rate ({otMultiplier}×)
+              </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-amber-600 dark:text-[#F99C00]">
+                {formatMoney(overtimeRate)}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Overtime rate ({otMultiplier}×)
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(overtimeRate)}
-                </div>
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Double-time rate (2×)
               </div>
-
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Double-time rate (2×)
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(doubleTimeRate)}
-                </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-amber-600 dark:text-[#F99C00]">
+                {formatMoney(doubleTimeRate)}
               </div>
+            </div>
 
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Regular pay
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(regularPay)}
-                </div>
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Regular pay
               </div>
-
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Overtime pay
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(overtimePay)}
-                </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                {formatMoney(regularPay)}
               </div>
+            </div>
 
-              <div className="ph-subbox p-3.5 sm:col-span-2">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Double-time pay (2×)
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(doubleTimePay)}
-                </div>
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Overtime pay
+              </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-emerald-700 dark:text-[#00D4A1]">
+                {formatMoney(overtimePay)}
+              </div>
+            </div>
+
+            <div className="ph-subbox p-3.5 sm:col-span-2">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Double-time pay (2×)
+              </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                {formatMoney(doubleTimePay)}
               </div>
             </div>
           </div>

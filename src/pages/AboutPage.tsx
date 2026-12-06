@@ -10,12 +10,12 @@ export function AboutPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div className="ph-box p-6 sm:p-10">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+      <div className="ph-box ph-accent-blue p-6 sm:p-10">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           About PayHours
         </h1>
 
-        <div className="mt-6 space-y-5 text-base text-slate-700 dark:text-slate-300 leading-[1.7] max-w-[65ch]">
+        <div className="mt-6 space-y-5 text-base text-slate-700 dark:text-zinc-300 leading-[1.7] max-w-[65ch]">
           <p>
             PayHours provides free work-hours and pay calculators built specifically for US workers.
             Whether you are adding up a weekly time card, checking overtime pay, converting a salary
@@ -31,7 +31,7 @@ export function AboutPage() {
             For questions or feedback, you can reach us at{' '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-[#1D4ED8] dark:text-blue-400 font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] rounded"
+              className="text-[#3080FF] dark:text-[#00D4A1] font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3080FF] rounded"
             >
               {CONTACT_EMAIL}
             </a>

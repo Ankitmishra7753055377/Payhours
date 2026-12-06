@@ -107,149 +107,147 @@ export function PaycheckPage() {
         },
       ]}
     >
-      <div className="ph-box overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-          {/* Left: Inputs */}
-          <div className="lg:col-span-7 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-5 content-start">
-            <div>
-              <label
-                htmlFor="pc-hourly-rate"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-              >
-                Hourly rate ($)
-              </label>
-              <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-slate-400 text-sm font-medium">
-                  $
-                </span>
-                <input
-                  id="pc-hourly-rate"
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="0.00"
-                  value={hourlyRateInput}
-                  onChange={(e) => setHourlyRateInput(e.target.value)}
-                  className="ph-input pl-8 pr-3 font-mono tabular-nums"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="pc-hours-period"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-              >
-                Hours per pay period
-              </label>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: Inputs */}
+        <div className="lg:col-span-7 ph-box ph-accent-blue p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-5 content-start">
+          <div>
+            <label
+              htmlFor="pc-hourly-rate"
+              className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+            >
+              Hourly rate ($)
+            </label>
+            <div className="relative">
+              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-zinc-400 text-sm font-medium">
+                $
+              </span>
               <input
-                id="pc-hours-period"
+                id="pc-hourly-rate"
                 type="text"
                 inputMode="decimal"
-                placeholder="0"
-                value={hoursPerPeriodInput}
-                onChange={(e) => setHoursPerPeriodInput(e.target.value)}
-                className="ph-input px-3 font-mono tabular-nums"
+                placeholder="0.00"
+                value={hourlyRateInput}
+                onChange={(e) => setHourlyRateInput(e.target.value)}
+                className="ph-input pl-8 pr-3 font-mono tabular-nums"
               />
             </div>
+          </div>
 
-            <div>
-              <label
-                htmlFor="pc-frequency"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-              >
-                Pay frequency
-              </label>
-              <select
-                id="pc-frequency"
-                value={frequency}
-                onChange={(e) => setFrequency(e.target.value as PayFrequency)}
-                className="ph-input px-3"
-              >
-                <option value="weekly">Weekly</option>
-                <option value="biweekly">Biweekly</option>
-                <option value="semimonthly">Semi-monthly</option>
-                <option value="monthly">Monthly</option>
-              </select>
+          <div>
+            <label
+              htmlFor="pc-hours-period"
+              className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+            >
+              Hours per pay period
+            </label>
+            <input
+              id="pc-hours-period"
+              type="text"
+              inputMode="decimal"
+              placeholder="0"
+              value={hoursPerPeriodInput}
+              onChange={(e) => setHoursPerPeriodInput(e.target.value)}
+              className="ph-input px-3 font-mono tabular-nums"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="pc-frequency"
+              className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+            >
+              Pay frequency
+            </label>
+            <select
+              id="pc-frequency"
+              value={frequency}
+              onChange={(e) => setFrequency(e.target.value as PayFrequency)}
+              className="ph-input px-3"
+            >
+              <option value="weekly">Weekly</option>
+              <option value="biweekly">Biweekly</option>
+              <option value="semimonthly">Semi-monthly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="pc-deductions"
+              className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+            >
+              Estimated tax &amp; deductions (%)
+            </label>
+            <div className="relative">
+              <input
+                id="pc-deductions"
+                type="text"
+                inputMode="decimal"
+                placeholder="20"
+                value={deductionPctInput}
+                onChange={(e) => setDeductionPctInput(e.target.value)}
+                className="ph-input pl-3 pr-8 font-mono tabular-nums"
+              />
+              <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 dark:text-zinc-400 text-sm font-medium">
+                %
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Highlighted Teal-Glow Result Panel */}
+        <div className="lg:col-span-5 ph-result-panel p-6 sm:p-7 space-y-4">
+          <div className="ph-reward-hero p-5 text-white">
+            <div className="text-xs font-semibold text-[#64F5CF]">
+              Estimated take-home (net) pay
+            </div>
+            <div className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tabular-nums tracking-tight text-white">
+              {formatMoney(netPay)}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Gross pay per paycheck
+              </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                {formatMoney(grossPay)}
+              </div>
             </div>
 
-            <div>
-              <label
-                htmlFor="pc-deductions"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-              >
-                Estimated tax &amp; deductions (%)
-              </label>
-              <div className="relative">
-                <input
-                  id="pc-deductions"
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="20"
-                  value={deductionPctInput}
-                  onChange={(e) => setDeductionPctInput(e.target.value)}
-                  className="ph-input pl-3 pr-8 font-mono tabular-nums"
-                />
-                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 dark:text-slate-400 text-sm font-medium">
-                  %
-                </span>
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Estimated deductions
+              </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-amber-600 dark:text-[#F99C00]">
+                {formatMoney(estimatedDeductions)}
+              </div>
+            </div>
+
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Estimated annual gross ({periodsPerYear} paychecks)
+              </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                {formatMoney(annualGross)}
+              </div>
+            </div>
+
+            <div className="ph-subbox p-3.5">
+              <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                Estimated annual net ({periodsPerYear} paychecks)
+              </div>
+              <div className="mt-1 text-lg font-bold font-mono tabular-nums text-emerald-700 dark:text-[#00D4A1]">
+                {formatMoney(annualNet)}
               </div>
             </div>
           </div>
 
-          {/* Right: Emphasized Results */}
-          <div className="lg:col-span-5 p-6 sm:p-8 bg-slate-50/70 dark:bg-[#0D1320]/70 space-y-4">
-            <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white">
-              <div className="text-xs font-medium text-blue-100">
-                Estimated take-home (net) pay
-              </div>
-              <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
-                {formatMoney(netPay)}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Gross pay per paycheck
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(grossPay)}
-                </div>
-              </div>
-
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Estimated deductions
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(estimatedDeductions)}
-                </div>
-              </div>
-
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Estimated annual gross ({periodsPerYear} paychecks)
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(annualGross)}
-                </div>
-              </div>
-
-              <div className="ph-subbox p-3.5">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Estimated annual net ({periodsPerYear} paychecks)
-                </div>
-                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(annualNet)}
-                </div>
-              </div>
-            </div>
-
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-1">
-              This is an estimate only, not tax advice. Actual deductions vary by state, filing
-              status and benefits.
-            </p>
-          </div>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed pt-1">
+            This is an estimate only, not tax advice. Actual deductions vary by state, filing
+            status and benefits.
+          </p>
         </div>
       </div>
     </ToolPageLayout>

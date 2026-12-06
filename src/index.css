@@ -4,13 +4,13 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --color-brand: #1D4ED8;
-  --color-brand-dark: #1E40AF;
-  --color-brand-soft: #EFF6FF;
-  --color-accent: #059669;
-  --color-success: #059669;
-  --color-warning: #D97706;
-  --color-error: #DC2626;
+  --color-brand: #3080FF;
+  --color-brand-dark: #1D63E6;
+  --color-teal-accent: #00D4A1;
+  --color-amber-accent: #F99C00;
+  --color-surface-base: #050507;
+  --color-surface-card: #101014;
+  --color-surface-raised: #18181F;
 }
 
 @layer base {
@@ -44,62 +44,224 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Calm, trustworthy utility-finance card system (12px radius, subtle elevation) */
+/* Subtle blue/teal radial backdrop glow behind hero in dark mode */
+.dark .ph-hero-backdrop {
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% -10%, rgba(48, 128, 255, 0.16) 0%, rgba(0, 212, 161, 0.07) 44%, transparent 74%);
+}
+
+/* Raised 3D card panel: layered shadows, 1px top highlight edge, subtle accent inner glow */
 .ph-box {
-  background-color: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FAFD 100%);
   border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.18s ease;
+  border-top-color: #FFFFFF;
+  border-radius: 16px;
+  box-shadow:
+    0 10px 26px -10px rgba(15, 23, 42, 0.08),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 .dark .ph-box {
-  background-color: #111827;
-  border-color: rgba(148, 163, 184, 0.16);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(180deg, #17171F 0%, #101014 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.17);
+  box-shadow:
+    0 18px 38px -12px rgba(0, 0, 0, 0.85),
+    0 6px 14px -4px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 28px -12px rgba(48, 128, 255, 0.14);
 }
 
+/* Accent-tinted subtle inner glow variants for cards */
+.dark .ph-accent-blue {
+  box-shadow:
+    0 18px 38px -12px rgba(0, 0, 0, 0.85),
+    0 6px 14px -4px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 32px -12px rgba(48, 128, 255, 0.22);
+}
+
+.dark .ph-accent-teal {
+  box-shadow:
+    0 18px 38px -12px rgba(0, 0, 0, 0.85),
+    0 6px 14px -4px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 32px -12px rgba(0, 212, 161, 0.2);
+}
+
+.dark .ph-accent-amber {
+  box-shadow:
+    0 18px 38px -12px rgba(0, 0, 0, 0.85),
+    0 6px 14px -4px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 32px -12px rgba(249, 156, 0, 0.19);
+}
+
+/* Interactive raised card hover lift + enhanced glow */
 .ph-box-interactive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(29, 78, 216, 0.4);
-  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.04);
+  transform: translateY(-4px);
+  border-color: rgba(48, 128, 255, 0.45);
+  box-shadow:
+    0 16px 32px -10px rgba(48, 128, 255, 0.18),
+    0 4px 10px rgba(15, 23, 42, 0.06);
 }
 
+.dark .ph-box-interactive.ph-accent-blue:hover,
 .dark .ph-box-interactive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(96, 165, 250, 0.45);
-  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.22);
+  transform: translateY(-4px);
+  border-color: rgba(48, 128, 255, 0.55);
+  border-top-color: rgba(112, 172, 255, 0.72);
+  box-shadow:
+    0 24px 44px -12px rgba(0, 0, 0, 0.9),
+    0 0 30px -6px rgba(48, 128, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 36px -10px rgba(48, 128, 255, 0.28);
 }
 
-.ph-box-interactive:active {
-  transform: translateY(0);
+.dark .ph-box-interactive.ph-accent-teal:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 161, 0.55);
+  border-top-color: rgba(74, 240, 200, 0.72);
+  box-shadow:
+    0 24px 44px -12px rgba(0, 0, 0, 0.9),
+    0 0 30px -6px rgba(0, 212, 161, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 36px -10px rgba(0, 212, 161, 0.26);
 }
 
+.dark .ph-box-interactive.ph-accent-amber:hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 156, 0, 0.55);
+  border-top-color: rgba(255, 196, 82, 0.72);
+  box-shadow:
+    0 24px 44px -12px rgba(0, 0, 0, 0.9),
+    0 0 30px -6px rgba(249, 156, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 36px -10px rgba(249, 156, 0, 0.24);
+}
+
+/* Raised sub-card inside panels */
 .ph-subbox {
-  background-color: #F8FAFC;
+  background: #F8FAFC;
   border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  border-radius: 12px;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dark .ph-subbox {
-  background-color: #0B1220;
-  border-color: rgba(148, 163, 184, 0.14);
+  background: linear-gradient(180deg, #18181F 0%, #121218 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Consistent 8px input/select styling */
+/* Highlighted Calculator Result Panel — Teal Glow Border ("reward") */
+.ph-result-panel {
+  background: linear-gradient(165deg, rgba(0, 212, 161, 0.08) 0%, #FFFFFF 45%, #F4FBF8 100%);
+  border: 1px solid rgba(0, 212, 161, 0.45);
+  border-radius: 16px;
+  box-shadow:
+    0 12px 30px -10px rgba(0, 163, 126, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .ph-result-panel {
+  background: linear-gradient(160deg, rgba(0, 212, 161, 0.12) 0%, #14171E 44%, #101015 100%);
+  border: 1px solid rgba(0, 212, 161, 0.48);
+  border-top-color: rgba(74, 240, 200, 0.72);
+  box-shadow:
+    0 20px 42px -12px rgba(0, 0, 0, 0.88),
+    0 0 34px -8px rgba(0, 212, 161, 0.3),
+    inset 0 1px 0 rgba(0, 212, 161, 0.34),
+    inset 0 0 36px -12px rgba(0, 212, 161, 0.22);
+}
+
+/* Primary Reward Metric Display inside Result Panel */
+.ph-reward-hero {
+  background: linear-gradient(135deg, #0D2926 0%, #0A1B2E 100%);
+  border: 1px solid rgba(0, 212, 161, 0.55);
+  border-top-color: rgba(110, 247, 215, 0.75);
+  border-radius: 14px;
+  box-shadow:
+    0 10px 26px -8px rgba(0, 212, 161, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 24px -6px rgba(0, 212, 161, 0.25);
+}
+
+/* Gradient Blue Primary Button with Glow Shadow */
+.ph-btn-primary {
+  background: linear-gradient(135deg, #3080FF 0%, #1B64E8 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  border-top-color: rgba(191, 219, 254, 0.55);
+  border-radius: 10px;
+  box-shadow:
+    0 8px 22px -6px rgba(48, 128, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.ph-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px -4px rgba(48, 128, 255, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.ph-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Raised Secondary Button */
+.ph-btn-secondary {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ph-btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: #3080FF;
+  box-shadow: 0 8px 18px -6px rgba(48, 128, 255, 0.25);
+}
+
+.dark .ph-btn-secondary {
+  background: linear-gradient(180deg, #1B1B24 0%, #13131A 100%);
+  color: #F4F5F8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 18px -6px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dark .ph-btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 161, 0.55);
+  box-shadow:
+    0 12px 24px -6px rgba(0, 0, 0, 0.85),
+    0 0 20px -4px rgba(0, 212, 161, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Deep recessed input/select styling */
 .ph-input {
   width: 100%;
   min-height: 44px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid #CBD5E1;
   background-color: #FFFFFF;
   color: #0F172A;
   font-size: 0.9375rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .ph-input::placeholder {
@@ -112,34 +274,38 @@
 
 .ph-input:focus {
   outline: none;
-  border-color: #1D4ED8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+  border-color: #3080FF;
+  box-shadow: 0 0 0 3px rgba(48, 128, 255, 0.22);
 }
 
 .dark .ph-input {
-  border-color: #334155;
-  background-color: #0B1220;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: #0A0A0E;
   color: #F8FAFC;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
 }
 
 .dark .ph-input::placeholder {
-  color: #64748B;
+  color: #6B7280;
 }
 
 .dark .ph-input:hover {
-  border-color: #475569;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .dark .ph-input:focus {
-  border-color: #3B82F6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+  border-color: #3080FF;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.55),
+    0 0 0 3px rgba(48, 128, 255, 0.28),
+    0 0 16px -4px rgba(48, 128, 255, 0.4);
 }
 
-/* Subtle 180ms page entrance */
-@keyframes phFadeIn {
+/* Smooth entrance animation */
+@keyframes phFadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -148,7 +314,7 @@
 }
 
 .ph-page-enter {
-  animation: phFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: phFadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -161,6 +327,10 @@
   .ph-box,
   .ph-box-interactive:hover,
   .dark .ph-box-interactive:hover,
+  .ph-btn-primary,
+  .ph-btn-primary:hover,
+  .ph-btn-secondary,
+  .ph-btn-secondary:hover,
   .ph-input {
     transform: none;
     transition: none;
@@ -186,10 +356,18 @@
   .ph-box,
   .dark .ph-box,
   .ph-subbox,
-  .dark .ph-subbox {
-    background-color: #ffffff !important;
+  .dark .ph-subbox,
+  .ph-result-panel,
+  .dark .ph-result-panel {
+    background: #ffffff !important;
     border-color: #cbd5e1 !important;
     box-shadow: none !important;
     color: #0f172a !important;
+  }
+
+  .ph-reward-hero {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    box-shadow: none !important;
   }
 }

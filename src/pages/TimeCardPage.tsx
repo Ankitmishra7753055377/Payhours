@@ -364,25 +364,25 @@ export function TimeCardPage() {
         </div>
 
         {/* Settings Card (hidden on print) */}
-        <div className="ph-box p-6 space-y-6 print:hidden">
+        <div className="ph-box ph-accent-blue p-6 space-y-6 print:hidden">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
+              <span className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2">
                 Pay period
               </span>
               <div
                 role="group"
                 aria-label="Pay period mode"
-                className="inline-flex items-center p-1 bg-slate-100 dark:bg-[#0B1220] border border-slate-200 dark:border-slate-700 rounded-lg"
+                className="inline-flex items-center p-1 bg-slate-100 dark:bg-[#0A0A0E] border border-slate-200 dark:border-white/10 rounded-xl"
               >
                 <button
                   type="button"
                   onClick={() => setMode('weekly')}
                   aria-pressed={mode === 'weekly'}
-                  className={`min-h-10 px-4 text-sm font-semibold rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                  className={`min-h-10 px-4 text-sm font-semibold rounded-lg transition-all duration-250 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3080FF] ${
                     mode === 'weekly'
-                      ? 'bg-[#1D4ED8] dark:bg-blue-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'ph-btn-primary'
+                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Weekly
@@ -391,10 +391,10 @@ export function TimeCardPage() {
                   type="button"
                   onClick={() => setMode('biweekly')}
                   aria-pressed={mode === 'biweekly'}
-                  className={`min-h-10 px-4 text-sm font-semibold rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                  className={`min-h-10 px-4 text-sm font-semibold rounded-lg transition-all duration-250 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3080FF] ${
                     mode === 'biweekly'
-                      ? 'bg-[#1D4ED8] dark:bg-blue-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'ph-btn-primary'
+                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Biweekly
@@ -405,7 +405,7 @@ export function TimeCardPage() {
             <div className="w-full sm:w-56">
               <label
                 htmlFor="tc-rounding"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
               >
                 Time rounding
               </label>
@@ -424,16 +424,16 @@ export function TimeCardPage() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-5 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-5 border-t border-slate-200 dark:border-white/[0.08]">
             <div className="w-full sm:w-56">
               <label
                 htmlFor="tc-hourly-rate"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
               >
                 Hourly rate ($)
               </label>
               <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-slate-400 text-sm font-medium">
+                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-zinc-400 text-sm font-medium">
                   $
                 </span>
                 <input
@@ -448,28 +448,28 @@ export function TimeCardPage() {
               </div>
             </div>
 
-            <label className="inline-flex items-center gap-3 min-h-11 px-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-[#0B1220] cursor-pointer select-none">
+            <label className="inline-flex items-center gap-3 min-h-11 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0A0A0E] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={overtimeEnabled}
                 onChange={(e) => setOvertimeEnabled(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                className="w-4 h-4 rounded border-slate-300 dark:border-zinc-600 text-[#3080FF] focus:ring-[#3080FF]"
               />
-              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              <span className="text-sm font-medium text-slate-800 dark:text-zinc-200">
                 Overtime after 40 hours/week at 1.5×
               </span>
             </label>
           </div>
         </div>
 
-        {/* Split Layout: Time Card Inputs (Left) + Results & Export (Right) */}
+        {/* Split Layout: Time Card Inputs (Left) + Teal Reward Results & Export (Right) */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start print:block">
           {/* Time Card Table Card */}
-          <div className="xl:col-span-8 ph-box overflow-hidden print:border-0 print:rounded-none">
+          <div className="xl:col-span-8 ph-box ph-accent-blue overflow-hidden print:border-0 print:rounded-none">
             <div className="overflow-x-auto print:overflow-visible">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1320] text-xs font-semibold text-slate-600 dark:text-slate-300 print:static print:bg-slate-100 print:text-slate-800 print:border-slate-300">
+                  <tr className="sticky top-0 z-10 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#121218] text-xs font-semibold text-slate-600 dark:text-zinc-300 print:static print:bg-slate-100 print:text-slate-800 print:border-slate-300">
                     <th className="py-3.5 px-4 print:py-2">Day</th>
                     <th className="py-3.5 px-3 print:py-2">Start time</th>
                     <th className="py-3.5 px-3 print:py-2">End time</th>
@@ -477,7 +477,7 @@ export function TimeCardPage() {
                     <th className="py-3.5 px-4 text-right print:py-2">Hours</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                <tbody className="divide-y divide-slate-200 dark:divide-white/[0.07] text-sm">
                   {activeRows.map((row, idx) => {
                     const mins = activeDayMinutes[idx];
                     const dec = mins / 60;
@@ -487,10 +487,10 @@ export function TimeCardPage() {
                     return (
                       <Fragment key={`${row.week}-${row.day}`}>
                         {showWeekHeader && (
-                          <tr className="bg-[#EFF6FF] dark:bg-blue-500/12 border-y border-slate-200 dark:border-slate-700 print:bg-slate-50">
+                          <tr className="bg-[#3080FF]/10 dark:bg-[#3080FF]/15 border-y border-slate-200 dark:border-[#3080FF]/30 print:bg-slate-50">
                             <td
                               colSpan={5}
-                              className="py-2 px-4 text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 print:text-slate-900"
+                              className="py-2 px-4 text-xs font-semibold text-[#3080FF] dark:text-[#66A3FF] print:text-slate-900"
                             >
                               Week {row.week}
                             </td>
@@ -499,11 +499,11 @@ export function TimeCardPage() {
                         <tr
                           className={`${
                             isEvenRow
-                              ? 'bg-slate-50/60 dark:bg-slate-800/25'
-                              : 'bg-white dark:bg-[#111827]'
-                          } hover:bg-blue-50/40 dark:hover:bg-blue-500/5 transition-colors duration-150 print:bg-white`}
+                              ? 'bg-slate-50/60 dark:bg-white/[0.025]'
+                              : 'bg-white dark:bg-transparent'
+                          } hover:bg-blue-50/40 dark:hover:bg-[#3080FF]/[0.07] transition-colors duration-200 print:bg-white`}
                         >
-                          <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap print:py-1.5 print:text-slate-900">
+                          <td className="py-3 px-4 font-medium text-slate-900 dark:text-white whitespace-nowrap print:py-1.5 print:text-slate-900">
                             {row.day}
                           </td>
                           <td className="py-3 px-3 whitespace-nowrap print:py-1.5">
@@ -516,9 +516,9 @@ export function TimeCardPage() {
                                 placeholder="HH"
                                 value={row.start.hour}
                                 onChange={(e) => updateTime(idx, 'start', 'hour', e.target.value)}
-                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono tabular-nums text-sm focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none transition-colors"
+                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-white/12 bg-white dark:bg-[#0A0A0E] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-600 font-mono tabular-nums text-sm focus:border-[#3080FF] focus:ring-2 focus:ring-[#3080FF]/25 focus:outline-none transition-colors"
                               />
-                              <span className="text-slate-400 dark:text-slate-500 font-mono">:</span>
+                              <span className="text-slate-400 dark:text-zinc-500 font-mono">:</span>
                               <input
                                 type="text"
                                 inputMode="numeric"
@@ -527,7 +527,7 @@ export function TimeCardPage() {
                                 placeholder="MM"
                                 value={row.start.minute}
                                 onChange={(e) => updateTime(idx, 'start', 'minute', e.target.value)}
-                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono tabular-nums text-sm focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none transition-colors"
+                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-white/12 bg-white dark:bg-[#0A0A0E] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-600 font-mono tabular-nums text-sm focus:border-[#3080FF] focus:ring-2 focus:ring-[#3080FF]/25 focus:outline-none transition-colors"
                               />
                               <select
                                 aria-label={`Week ${row.week} ${row.day} start AM or PM`}
@@ -535,7 +535,7 @@ export function TimeCardPage() {
                                 onChange={(e) =>
                                   updateTime(idx, 'start', 'period', e.target.value as Period)
                                 }
-                                className="h-11 px-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 text-sm focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none transition-colors"
+                                className="h-11 px-1.5 rounded-lg border border-slate-300 dark:border-white/12 bg-white dark:bg-[#0A0A0E] text-slate-900 dark:text-white text-sm focus:border-[#3080FF] focus:ring-2 focus:ring-[#3080FF]/25 focus:outline-none transition-colors"
                               >
                                 <option value="AM">AM</option>
                                 <option value="PM">PM</option>
@@ -555,9 +555,9 @@ export function TimeCardPage() {
                                 placeholder="HH"
                                 value={row.end.hour}
                                 onChange={(e) => updateTime(idx, 'end', 'hour', e.target.value)}
-                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono tabular-nums text-sm focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none transition-colors"
+                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-white/12 bg-white dark:bg-[#0A0A0E] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-600 font-mono tabular-nums text-sm focus:border-[#3080FF] focus:ring-2 focus:ring-[#3080FF]/25 focus:outline-none transition-colors"
                               />
-                              <span className="text-slate-400 dark:text-slate-500 font-mono">:</span>
+                              <span className="text-slate-400 dark:text-zinc-500 font-mono">:</span>
                               <input
                                 type="text"
                                 inputMode="numeric"
@@ -566,7 +566,7 @@ export function TimeCardPage() {
                                 placeholder="MM"
                                 value={row.end.minute}
                                 onChange={(e) => updateTime(idx, 'end', 'minute', e.target.value)}
-                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono tabular-nums text-sm focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none transition-colors"
+                                className="w-11 h-11 px-1.5 text-center rounded-lg border border-slate-300 dark:border-white/12 bg-white dark:bg-[#0A0A0E] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-600 font-mono tabular-nums text-sm focus:border-[#3080FF] focus:ring-2 focus:ring-[#3080FF]/25 focus:outline-none transition-colors"
                               />
                               <select
                                 aria-label={`Week ${row.week} ${row.day} end AM or PM`}
@@ -574,7 +574,7 @@ export function TimeCardPage() {
                                 onChange={(e) =>
                                   updateTime(idx, 'end', 'period', e.target.value as Period)
                                 }
-                                className="h-11 px-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 text-sm focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none transition-colors"
+                                className="h-11 px-1.5 rounded-lg border border-slate-300 dark:border-white/12 bg-white dark:bg-[#0A0A0E] text-slate-900 dark:text-white text-sm focus:border-[#3080FF] focus:ring-2 focus:ring-[#3080FF]/25 focus:outline-none transition-colors"
                               >
                                 <option value="AM">AM</option>
                                 <option value="PM">PM</option>
@@ -592,17 +592,17 @@ export function TimeCardPage() {
                               placeholder="0"
                               value={row.breakMinutes}
                               onChange={(e) => updateBreak(idx, e.target.value)}
-                              className="w-18 h-11 px-2.5 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono tabular-nums text-sm focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none transition-colors print:hidden"
+                              className="w-18 h-11 px-2.5 text-right rounded-lg border border-slate-300 dark:border-white/12 bg-white dark:bg-[#0A0A0E] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-600 font-mono tabular-nums text-sm focus:border-[#3080FF] focus:ring-2 focus:ring-[#3080FF]/25 focus:outline-none transition-colors print:hidden"
                             />
                             <span className="hidden print:inline font-mono tabular-nums text-slate-800">
                               {breakNum} min
                             </span>
                           </td>
                           <td className="py-3 px-4 text-right whitespace-nowrap print:py-1.5">
-                            <span className="font-mono tabular-nums font-semibold text-slate-900 dark:text-white print:text-slate-900">
+                            <span className="font-mono tabular-nums font-semibold text-slate-900 dark:text-[#00D4A1] print:text-slate-900">
                               {formatMinutesAsHMM(mins)}
                             </span>
-                            <span className="ml-1.5 font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400 print:text-slate-600">
+                            <span className="ml-1.5 font-mono tabular-nums text-xs text-slate-500 dark:text-zinc-400 print:text-slate-600">
                               ({formatDecimal(dec)} hrs)
                             </span>
                           </td>
@@ -615,11 +615,13 @@ export function TimeCardPage() {
             </div>
           </div>
 
-          {/* Results & Export Side Panel */}
-          <div className="xl:col-span-4 xl:sticky xl:top-24 ph-box p-6 space-y-5 print:border-0 print:px-0 print:pt-5 print:static">
-            <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white print:bg-slate-900 print:p-3">
-              <div className="text-xs font-medium text-blue-100 print:text-slate-200">Gross pay</div>
-              <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
+          {/* Highlighted Teal Reward Results & Export Panel */}
+          <div className="xl:col-span-4 xl:sticky xl:top-24 ph-result-panel p-6 space-y-5 print:border-0 print:px-0 print:pt-5 print:static">
+            <div className="ph-reward-hero p-5 text-white print:p-3">
+              <div className="text-xs font-semibold text-[#00D4A1] print:text-slate-200">
+                Gross pay
+              </div>
+              <div className="mt-1 text-3xl sm:text-4xl font-bold font-mono tabular-nums tracking-tight text-white">
                 {formatMoney(grossPay)}
               </div>
             </div>
@@ -627,19 +629,19 @@ export function TimeCardPage() {
             {mode === 'biweekly' && (
               <div className="space-y-2 text-xs">
                 <div className="ph-subbox px-3.5 py-2.5 flex items-center justify-between gap-2">
-                  <span className="font-semibold text-slate-700 dark:text-slate-200 print:text-slate-900">
+                  <span className="font-semibold text-slate-700 dark:text-zinc-200 print:text-slate-900">
                     Week 1
                   </span>
-                  <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300 print:text-slate-900">
+                  <span className="font-mono tabular-nums text-slate-700 dark:text-zinc-300 print:text-slate-900">
                     {formatMinutesAsHMM(week1Minutes)} ({formatDecimal(week1Hours)} hrs · Reg{' '}
                     {formatDecimal(week1RegularHours)} · OT {formatDecimal(week1OvertimeHours)})
                   </span>
                 </div>
                 <div className="ph-subbox px-3.5 py-2.5 flex items-center justify-between gap-2">
-                  <span className="font-semibold text-slate-700 dark:text-slate-200 print:text-slate-900">
+                  <span className="font-semibold text-slate-700 dark:text-zinc-200 print:text-slate-900">
                     Week 2
                   </span>
-                  <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300 print:text-slate-900">
+                  <span className="font-mono tabular-nums text-slate-700 dark:text-zinc-300 print:text-slate-900">
                     {formatMinutesAsHMM(week2Minutes)} ({formatDecimal(week2Hours)} hrs · Reg{' '}
                     {formatDecimal(week2RegularHours)} · OT {formatDecimal(week2OvertimeHours)})
                   </span>
@@ -649,43 +651,43 @@ export function TimeCardPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-2 gap-3 print:grid-cols-3">
               <div className="ph-subbox p-3.5 sm:col-span-2 print:col-span-1 print:p-3">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 print:text-slate-600">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400 print:text-slate-600">
                   Total hours
                 </div>
-                <div className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-white print:text-slate-900">
+                <div className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-[#F99C00] print:text-slate-900">
                   {formatMinutesAsHMM(totalMinutes)}
                 </div>
-                <div className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400 mt-0.5 print:text-slate-600">
+                <div className="text-xs font-mono tabular-nums text-slate-600 dark:text-zinc-400 mt-0.5 print:text-slate-600">
                   {formatDecimal(totalHours)} decimal hours
                 </div>
               </div>
 
               <div className="ph-subbox p-3.5 print:p-3">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 print:text-slate-600">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400 print:text-slate-600">
                   Regular hours
                 </div>
                 <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white print:text-slate-900">
                   {formatDecimalHoursAsHMM(regularHours)}
                 </div>
-                <div className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400 mt-0.5 print:text-slate-600">
+                <div className="text-xs font-mono tabular-nums text-slate-600 dark:text-zinc-400 mt-0.5 print:text-slate-600">
                   {formatDecimal(regularHours)} decimal hours
                 </div>
               </div>
 
               <div className="ph-subbox p-3.5 print:p-3">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 print:text-slate-600">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400 print:text-slate-600">
                   Overtime hours
                 </div>
                 <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white print:text-slate-900">
                   {formatDecimalHoursAsHMM(overtimeHours)}
                 </div>
-                <div className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400 mt-0.5 print:text-slate-600">
+                <div className="text-xs font-mono tabular-nums text-slate-600 dark:text-zinc-400 mt-0.5 print:text-slate-600">
                   {formatDecimal(overtimeHours)} decimal hours
                 </div>
               </div>
 
               <div className="ph-subbox p-3.5 print:p-3">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 print:text-slate-600">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400 print:text-slate-600">
                   Regular pay
                 </div>
                 <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white print:text-slate-900">
@@ -694,7 +696,7 @@ export function TimeCardPage() {
               </div>
 
               <div className="ph-subbox p-3.5 print:p-3">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 print:text-slate-600">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400 print:text-slate-600">
                   Overtime pay
                 </div>
                 <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white print:text-slate-900">
@@ -703,22 +705,22 @@ export function TimeCardPage() {
               </div>
             </div>
 
-            {/* Grouped Secondary Export Actions */}
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3 print:hidden">
+            {/* Glowing Export Actions */}
+            <div className="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-3 print:hidden">
               <button
                 type="button"
                 onClick={handlePrint}
-                className="flex-1 min-h-11 inline-flex items-center justify-center gap-2 px-4 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 hover:border-slate-400 active:scale-[0.98] dark:hover:bg-slate-800 dark:hover:border-slate-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] transition-all duration-150 whitespace-nowrap cursor-pointer"
+                className="ph-btn-primary flex-1 min-h-11 inline-flex items-center justify-center gap-2 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3080FF] whitespace-nowrap cursor-pointer"
               >
-                <Printer className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" aria-hidden="true" />
+                <Printer className="w-4 h-4" aria-hidden="true" />
                 Print / Save PDF
               </button>
               <button
                 type="button"
                 onClick={handleDownloadCsv}
-                className="flex-1 min-h-11 inline-flex items-center justify-center gap-2 px-4 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 hover:border-slate-400 active:scale-[0.98] dark:hover:bg-slate-800 dark:hover:border-slate-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] transition-all duration-150 whitespace-nowrap cursor-pointer"
+                className="ph-btn-secondary flex-1 min-h-11 inline-flex items-center justify-center gap-2 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3080FF] whitespace-nowrap cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#059669] dark:text-emerald-400" aria-hidden="true" />
+                <Download className="w-4 h-4 text-[#00D4A1]" aria-hidden="true" />
                 Download CSV
               </button>
             </div>

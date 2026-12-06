@@ -129,111 +129,109 @@ export function MileagePage() {
         },
       ]}
     >
-      <div className="ph-box overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-          {/* Left: Inputs */}
-          <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label
-                  htmlFor="mc-miles"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                >
-                  Miles driven
-                </label>
-                <input
-                  id="mc-miles"
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="0"
-                  value={milesInput}
-                  onChange={(e) => setMilesInput(e.target.value)}
-                  className="ph-input px-3 font-mono tabular-nums"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="mc-trips"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                >
-                  Number of trips
-                </label>
-                <input
-                  id="mc-trips"
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="1"
-                  value={tripsInput}
-                  onChange={(e) => setTripsInput(e.target.value)}
-                  className="ph-input px-3 font-mono tabular-nums"
-                />
-              </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: Inputs */}
+        <div className="lg:col-span-7 ph-box ph-accent-amber p-6 sm:p-8 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                htmlFor="mc-miles"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+              >
+                Miles driven
+              </label>
+              <input
+                id="mc-miles"
+                type="text"
+                inputMode="decimal"
+                placeholder="0"
+                value={milesInput}
+                onChange={(e) => setMilesInput(e.target.value)}
+                className="ph-input px-3 font-mono tabular-nums"
+              />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label
-                  htmlFor="mc-period"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                >
-                  IRS standard mileage rates 2026 (period &amp; category)
-                </label>
-                <select
-                  id="mc-period"
-                  value={selectedPeriod}
-                  onChange={(e) => handlePeriodChange(e.target.value as MileageRatePeriod)}
-                  className="ph-input px-3"
-                >
-                  {IRS_2026_RATES.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="mc-rate"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
-                >
-                  Rate per mile ($) — editable
-                </label>
-                <div className="relative">
-                  <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-slate-400 text-sm font-medium">
-                    $
-                  </span>
-                  <input
-                    id="mc-rate"
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="0.76"
-                    value={rateInput}
-                    onChange={(e) => setRateInput(e.target.value)}
-                    className="ph-input pl-8 pr-3 font-mono tabular-nums"
-                  />
-                </div>
-              </div>
+            <div>
+              <label
+                htmlFor="mc-trips"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+              >
+                Number of trips
+              </label>
+              <input
+                id="mc-trips"
+                type="text"
+                inputMode="decimal"
+                placeholder="1"
+                value={tripsInput}
+                onChange={(e) => setTripsInput(e.target.value)}
+                className="ph-input px-3 font-mono tabular-nums"
+              />
             </div>
           </div>
 
-          {/* Right: Emphasized Results */}
-          <div className="lg:col-span-5 p-6 sm:p-8 bg-slate-50/70 dark:bg-[#0D1320]/70 flex flex-col justify-center space-y-4">
-            <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white">
-              <div className="text-xs font-medium text-blue-100">Total amount</div>
-              <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
-                {formatMoney(totalAmount)}
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                htmlFor="mc-period"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+              >
+                IRS standard mileage rates 2026 (period &amp; category)
+              </label>
+              <select
+                id="mc-period"
+                value={selectedPeriod}
+                onChange={(e) => handlePeriodChange(e.target.value as MileageRatePeriod)}
+                className="ph-input px-3"
+              >
+                {IRS_2026_RATES.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            <div className="ph-subbox p-4">
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Total miles
+            <div>
+              <label
+                htmlFor="mc-rate"
+                className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
+              >
+                Rate per mile ($) — editable
+              </label>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-zinc-400 text-sm font-medium">
+                  $
+                </span>
+                <input
+                  id="mc-rate"
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="0.76"
+                  value={rateInput}
+                  onChange={(e) => setRateInput(e.target.value)}
+                  className="ph-input pl-8 pr-3 font-mono tabular-nums"
+                />
               </div>
-              <div className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                {formatDecimal(totalMiles, 2)} mi
-              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Highlighted Teal-Glow Result Panel */}
+        <div className="lg:col-span-5 ph-result-panel p-6 sm:p-7 flex flex-col justify-center space-y-4">
+          <div className="ph-reward-hero p-5 text-white">
+            <div className="text-xs font-semibold text-[#64F5CF]">Total amount</div>
+            <div className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tabular-nums tracking-tight text-white">
+              {formatMoney(totalAmount)}
+            </div>
+          </div>
+
+          <div className="ph-subbox p-4">
+            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+              Total miles
+            </div>
+            <div className="mt-1 text-xl font-bold font-mono tabular-nums text-amber-600 dark:text-[#F99C00]">
+              {formatDecimal(totalMiles, 2)} mi
             </div>
           </div>
         </div>

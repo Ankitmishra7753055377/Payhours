@@ -127,36 +127,36 @@ export function SalaryToHourlyPage() {
       ]}
       bottomSection={
         <div>
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             Salary to Hourly Conversion Table ($30,000 – $150,000)
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
             Hourly rates calculated using a standard 2,080-hour work year (40 hours/week × 52
             weeks/year).
           </p>
-          <div className="mt-5 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+          <div className="mt-5 rounded-xl border border-slate-200 dark:border-white/[0.08] overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-white/[0.08]">
               {[SALARY_TABLE_LEFT, SALARY_TABLE_RIGHT].map((columnRows, colIdx) => (
                 <div key={colIdx} className="overflow-x-auto max-h-[520px] overflow-y-auto">
                   <table className="w-full text-left border-collapse text-sm">
                     <thead>
-                      <tr className="sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1320] text-xs font-semibold text-slate-600 dark:text-slate-300">
+                      <tr className="sticky top-0 z-10 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#121218] text-xs font-semibold text-slate-600 dark:text-zinc-300">
                         <th className="py-3 px-4 whitespace-nowrap">Annual Salary</th>
                         <th className="py-3 px-4 text-right whitespace-nowrap">
                           Hourly Rate (2,080 hrs)
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
+                    <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
                       {columnRows.map((row) => (
                         <tr
                           key={row.annual}
-                          className="odd:bg-white even:bg-slate-50/70 dark:odd:bg-[#111827] dark:even:bg-slate-800/30 hover:bg-blue-50/50 dark:hover:bg-blue-500/10 transition-colors duration-150"
+                          className="odd:bg-white even:bg-slate-50/70 dark:odd:bg-[#101014] dark:even:bg-[#16161D] hover:bg-blue-50/50 dark:hover:bg-[#3080FF]/10 transition-colors duration-150"
                         >
-                          <td className="py-2.5 px-4 font-mono tabular-nums text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                          <td className="py-2.5 px-4 font-mono tabular-nums text-slate-800 dark:text-zinc-200 whitespace-nowrap">
                             {wholeDollarFormatter.format(row.annual)}
                           </td>
-                          <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                          <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-[#00D4A1] whitespace-nowrap">
                             {formatMoney(row.hourly)}/hr
                           </td>
                         </tr>
@@ -170,27 +170,27 @@ export function SalaryToHourlyPage() {
         </div>
       }
     >
-      <div className="space-y-6">
+      <div className="space-y-8">
         {/* Block A: Salary -> Hourly */}
-        <div className="ph-box overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0D1320]">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-              Salary → Hourly
-            </h2>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Inputs */}
+          <div className="lg:col-span-6 ph-box ph-accent-amber overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#13131A]">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                Salary → Hourly
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-            {/* Inputs */}
-            <div className="lg:col-span-6 p-6 sm:p-8 space-y-5">
+            <div className="p-6 sm:p-8 space-y-5">
               <div>
                 <label
                   htmlFor="s2h-annual"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                 >
                   Annual salary ($)
                 </label>
                 <div className="relative">
-                  <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-slate-400 text-sm font-medium">
+                  <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-zinc-400 text-sm font-medium">
                     $
                   </span>
                   <input
@@ -209,7 +209,7 @@ export function SalaryToHourlyPage() {
                 <div>
                   <label
                     htmlFor="s2h-hours"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                    className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                   >
                     Hours per week
                   </label>
@@ -227,7 +227,7 @@ export function SalaryToHourlyPage() {
                 <div>
                   <label
                     htmlFor="s2h-weeks"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                    className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                   >
                     Weeks per year
                   </label>
@@ -243,42 +243,42 @@ export function SalaryToHourlyPage() {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Results */}
-            <div className="lg:col-span-6 p-6 sm:p-8 bg-slate-50/70 dark:bg-[#0D1320]/70 space-y-4">
-              <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white">
-                <div className="text-xs font-medium text-blue-100">Hourly rate</div>
-                <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
-                  {formatMoney(computedHourlyRate)}
+          {/* Results */}
+          <div className="lg:col-span-6 ph-result-panel p-6 sm:p-7 space-y-4">
+            <div className="ph-reward-hero p-5 text-white">
+              <div className="text-xs font-semibold text-[#64F5CF]">Hourly rate</div>
+              <div className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tabular-nums tracking-tight text-white">
+                {formatMoney(computedHourlyRate)}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="ph-subbox p-3.5">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                  Weekly pay
+                </div>
+                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                  {formatMoney(salaryWeeklyPay)}
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="ph-subbox p-3.5">
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Weekly pay
-                  </div>
-                  <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                    {formatMoney(salaryWeeklyPay)}
-                  </div>
+              <div className="ph-subbox p-3.5">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                  Biweekly pay
                 </div>
-
-                <div className="ph-subbox p-3.5">
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Biweekly pay
-                  </div>
-                  <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                    {formatMoney(salaryBiweeklyPay)}
-                  </div>
+                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                  {formatMoney(salaryBiweeklyPay)}
                 </div>
+              </div>
 
-                <div className="ph-subbox p-3.5">
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Monthly pay
-                  </div>
-                  <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                    {formatMoney(salaryMonthlyPay)}
-                  </div>
+              <div className="ph-subbox p-3.5">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                  Monthly pay
+                </div>
+                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-amber-600 dark:text-[#F99C00]">
+                  {formatMoney(salaryMonthlyPay)}
                 </div>
               </div>
             </div>
@@ -286,25 +286,25 @@ export function SalaryToHourlyPage() {
         </div>
 
         {/* Block B: Hourly -> Salary */}
-        <div className="ph-box overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0D1320]">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-              Hourly → Salary
-            </h2>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Inputs */}
+          <div className="lg:col-span-6 ph-box ph-accent-blue overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#13131A]">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                Hourly → Salary
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-            {/* Inputs */}
-            <div className="lg:col-span-6 p-6 sm:p-8 space-y-5">
+            <div className="p-6 sm:p-8 space-y-5">
               <div>
                 <label
                   htmlFor="h2s-hourly"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                  className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                 >
                   Hourly rate ($)
                 </label>
                 <div className="relative">
-                  <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-slate-400 text-sm font-medium">
+                  <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-zinc-400 text-sm font-medium">
                     $
                   </span>
                   <input
@@ -323,7 +323,7 @@ export function SalaryToHourlyPage() {
                 <div>
                   <label
                     htmlFor="h2s-hours"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                    className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                   >
                     Hours per week
                   </label>
@@ -341,7 +341,7 @@ export function SalaryToHourlyPage() {
                 <div>
                   <label
                     htmlFor="h2s-weeks"
-                    className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2"
+                    className="block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-2"
                   >
                     Weeks per year
                   </label>
@@ -357,42 +357,42 @@ export function SalaryToHourlyPage() {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Results */}
-            <div className="lg:col-span-6 p-6 sm:p-8 bg-slate-50/70 dark:bg-[#0D1320]/70 space-y-4">
-              <div className="p-5 rounded-xl bg-[#1D4ED8] dark:bg-blue-600 text-white">
-                <div className="text-xs font-medium text-blue-100">Annual pay</div>
-                <div className="mt-1 text-3xl font-bold font-mono tabular-nums tracking-tight">
-                  {formatMoney(hourlyAnnualPay)}
+          {/* Results */}
+          <div className="lg:col-span-6 ph-result-panel p-6 sm:p-7 space-y-4">
+            <div className="ph-reward-hero p-5 text-white">
+              <div className="text-xs font-semibold text-[#64F5CF]">Annual pay</div>
+              <div className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tabular-nums tracking-tight text-white">
+                {formatMoney(hourlyAnnualPay)}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="ph-subbox p-3.5">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                  Weekly pay
+                </div>
+                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                  {formatMoney(hourlyWeeklyPay)}
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="ph-subbox p-3.5">
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Weekly pay
-                  </div>
-                  <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                    {formatMoney(hourlyWeeklyPay)}
-                  </div>
+              <div className="ph-subbox p-3.5">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                  Biweekly pay
                 </div>
-
-                <div className="ph-subbox p-3.5">
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Biweekly pay
-                  </div>
-                  <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                    {formatMoney(hourlyBiweeklyPay)}
-                  </div>
+                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+                  {formatMoney(hourlyBiweeklyPay)}
                 </div>
+              </div>
 
-                <div className="ph-subbox p-3.5">
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Monthly pay
-                  </div>
-                  <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                    {formatMoney(hourlyMonthlyPay)}
-                  </div>
+              <div className="ph-subbox p-3.5">
+                <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                  Monthly pay
+                </div>
+                <div className="mt-1 text-lg font-bold font-mono tabular-nums text-amber-600 dark:text-[#F99C00]">
+                  {formatMoney(hourlyMonthlyPay)}
                 </div>
               </div>
             </div>
