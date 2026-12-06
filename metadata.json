@@ -1,0 +1,6 @@
+{
+  "name": "PayHours",
+  "description": "Free online calculators for US workers: time card calculator, overtime pay, salary to hourly converter, paycheck estimator, hours to decimal and mileage calculator. No sign-up, 100% private.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

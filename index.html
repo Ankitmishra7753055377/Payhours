@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-US" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('payhours-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>PayHours — Free Work Hours &amp; Pay Calculators</title>
+    <meta
+      name="description"
+      content="Free online calculators for US workers: time card calculator, overtime pay, salary to hourly converter, paycheck estimator, hours to decimal and mileage calculator. No sign-up, 100% private."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://payhours.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PayHours" />
+    <meta property="og:title" content="PayHours — Free Work Hours &amp; Pay Calculators" />
+    <meta
+      property="og:description"
+      content="Free online calculators for US workers: time card calculator, overtime pay, salary to hourly converter, paycheck estimator, hours to decimal and mileage calculator. No sign-up, 100% private."
+    />
+    <meta property="og:url" content="https://payhours.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PayHours — Free Work Hours &amp; Pay Calculators" />
+    <meta
+      name="twitter:description"
+      content="Free online calculators for US workers: time card calculator, overtime pay, salary to hourly converter, paycheck estimator, hours to decimal and mileage calculator. No sign-up, 100% private."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2152175569980689"
+      crossorigin="anonymous"
+    ></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PayHours",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Free online calculators for US workers: time card calculator, overtime pay, salary to hourly converter, paycheck estimator, hours to decimal and mileage calculator.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

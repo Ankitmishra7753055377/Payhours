@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-brand: #1D4ED8;
+  --color-brand-dark: #1E40AF;
+  --color-brand-soft: #EFF6FF;
+  --color-accent: #059669;
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm, trustworthy utility-finance card system (12px radius, subtle elevation) */
+.ph-box {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.18s ease;
+}
+
+.dark .ph-box {
+  background-color: #111827;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+}
+
+.ph-box-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.4);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.04);
+}
+
+.dark .ph-box-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.22);
+}
+
+.ph-box-interactive:active {
+  transform: translateY(0);
+}
+
+.ph-subbox {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dark .ph-subbox {
+  background-color: #0B1220;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+/* Consistent 8px input/select styling */
+.ph-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.ph-input::placeholder {
+  color: #94A3B8;
+}
+
+.ph-input:hover {
+  border-color: #94A3B8;
+}
+
+.ph-input:focus {
+  outline: none;
+  border-color: #1D4ED8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.dark .ph-input {
+  border-color: #334155;
+  background-color: #0B1220;
+  color: #F8FAFC;
+}
+
+.dark .ph-input::placeholder {
+  color: #64748B;
+}
+
+.dark .ph-input:hover {
+  border-color: #475569;
+}
+
+.dark .ph-input:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+/* Subtle 180ms page entrance */
+@keyframes phFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ph-page-enter {
+  animation: phFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ph-page-enter {
+    animation: none;
+  }
+  .ph-box,
+  .ph-box-interactive:hover,
+  .dark .ph-box-interactive:hover,
+  .ph-input {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Crisp black-on-white printing regardless of Dark Mode */
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  html,
+  body,
+  .dark,
+  .dark body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .ph-box,
+  .dark .ph-box,
+  .ph-subbox,
+  .dark .ph-subbox {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+}
